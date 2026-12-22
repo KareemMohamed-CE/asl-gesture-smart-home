@@ -1,0 +1,176 @@
+{
+ "python": "3.12.10",
+ "system": "Windows-11-10.0.26300-SP0",
+ "n_per_client": 2000,
+ "latency": {
+  "1": {
+   "n": 2000,
+   "mean_ms": 0.23893195018172264,
+   "sd_ms": 0.09008562533430246,
+   "median_ms": 0.20860001677647233,
+   "p95_ms": 0.42429997120052576,
+   "max_ms": 0.878899940289557,
+   "failed": 0
+  },
+  "4": {
+   "n": 2000,
+   "mean_ms": 0.876055350236129,
+   "sd_ms": 0.32281464281249256,
+   "median_ms": 0.8266500080935657,
+   "p95_ms": 1.4691000105813146,
+   "max_ms": 3.12480004504323,
+   "failed": 0
+  },
+  "16": {
+   "n": 8000,
+   "mean_ms": 3.8823882627038984,
+   "sd_ms": 1.6494095621727354,
+   "median_ms": 3.6636499571613967,
+   "p95_ms": 6.957100005820394,
+   "max_ms": 13.831500080414116,
+   "failed": 0
+  }
+ },
+ "loss": [
+  {
+   "loss_rate": 0,
+   "policy": "toggle, no retry",
+   "commands": 5000,
+   "wrong_state": 0.0,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0,
+   "policy": "toggle, one retry",
+   "commands": 5000,
+   "wrong_state": 0.0,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0,
+   "policy": "target state, no retry",
+   "commands": 5000,
+   "wrong_state": 0.0,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0,
+   "policy": "target state, one retry",
+   "commands": 5000,
+   "wrong_state": 0.0,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0,
+   "policy": "target state, two retries",
+   "commands": 5000,
+   "wrong_state": 0.0,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0.01,
+   "policy": "toggle, no retry",
+   "commands": 5000,
+   "wrong_state": 0.0054,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0.01,
+   "policy": "toggle, one retry",
+   "commands": 5000,
+   "wrong_state": 0.0064,
+   "wrong_but_reported_ok": 0.0064
+  },
+  {
+   "loss_rate": 0.01,
+   "policy": "target state, no retry",
+   "commands": 5000,
+   "wrong_state": 0.0054,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0.01,
+   "policy": "target state, one retry",
+   "commands": 5000,
+   "wrong_state": 0.0,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0.01,
+   "policy": "target state, two retries",
+   "commands": 5000,
+   "wrong_state": 0.0,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0.05,
+   "policy": "toggle, no retry",
+   "commands": 5000,
+   "wrong_state": 0.0238,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0.05,
+   "policy": "toggle, one retry",
+   "commands": 5000,
+   "wrong_state": 0.028,
+   "wrong_but_reported_ok": 0.0268
+  },
+  {
+   "loss_rate": 0.05,
+   "policy": "target state, no retry",
+   "commands": 5000,
+   "wrong_state": 0.0238,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0.05,
+   "policy": "target state, one retry",
+   "commands": 5000,
+   "wrong_state": 0.0004,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0.05,
+   "policy": "target state, two retries",
+   "commands": 5000,
+   "wrong_state": 0.0,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0.1,
+   "policy": "toggle, no retry",
+   "commands": 5000,
+   "wrong_state": 0.0486,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0.1,
+   "policy": "toggle, one retry",
+   "commands": 5000,
+   "wrong_state": 0.0522,
+   "wrong_but_reported_ok": 0.045
+  },
+  {
+   "loss_rate": 0.1,
+   "policy": "target state, no retry",
+   "commands": 5000,
+   "wrong_state": 0.0486,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0.1,
+   "policy": "target state, one retry",
+   "commands": 5000,
+   "wrong_state": 0.0024,
+   "wrong_but_reported_ok": 0.0
+  },
+  {
+   "loss_rate": 0.1,
+   "policy": "target state, two retries",
+   "commands": 5000,
+   "wrong_state": 0.0002,
+   "wrong_but_reported_ok": 0.0
+  }
+ ]
+}
