@@ -21,6 +21,7 @@ The same training was repeated with other settings (`recognizer/extra.py`, every
 |---|---|---|
 | Both datasets (main run) | 90.9 ± 2.7 % | 98.6 ± 0.1 % |
 | Both datasets, random seed 1 | 90.5 ± 3.2 % | 98.7 ± 0.1 % |
+| Both datasets, random seed 2 | 90.5 ± 3.1 % | 98.6 ± 0.1 % |
 | The four other people only | 90.5 ± 3.1 % | 46.2 ± 1.3 % |
 | Main dataset only | 48.3 % | 98.6 % |
 <!-- end of repeats -->
@@ -58,7 +59,7 @@ Scripts in `recognizer/`:
 ## Running it
 
 - **Recognizer:** extract the landmarks of both datasets with `lm_extract_n.py` (about 2 hours on a laptop), then run `ASL24_Final_Kaggle.ipynb` on a GPU. The notebook downloads both image datasets. All settings were fixed before the results were seen.
-- **Timing:** `python timing/latency_benchmark.py MobileNetV2 1` and `python timing/landmark_latency.py PHOTO_FOLDER out.json`.
+- **Timing:** `python timing/latency_benchmark.py MobileNetV2 1` and `python timing/landmark_latency.py PHOTO_FOLDER out.json`; memory of the landmark branch with `python timing/landmark_memory.py PHOTO_FOLDER out.json`.
 - **REST hub:** `cd rest_hub`, then `python test_and_measure.py results.json`. It needs only the Python standard library.
 - **Arduino:** open the `.ino` file in the Arduino IDE and upload it to an Arduino Mega with one LED and series resistor on each of pins 2 to 5.
 
