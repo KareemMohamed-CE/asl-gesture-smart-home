@@ -30,18 +30,28 @@ The same training was repeated with other settings (`recognizer/extra.py`, every
 | Both datasets, ResNet50 instead of MobileNetV2 | 92.5 ± 2.7 % | 99.1 ± 0.1 % |
 <!-- end of repeats -->
 
+Adapting the recognizer to one new person: only the last layer of each branch is retrained with a few labeled images of that person (`recognizer/personal.py`, every setting tried is listed in `results_recognizer/personal.json`). Accuracy of the combined recognizer, mean over the five people:
+
+| Images per letter of the new person | 0 | 1 | 3 | 5 | 10 |
+|---|---|---|---|---|---|
+| Taken from one short moment | 89.9 % | 91.9 % | 92.8 % | 93.6 % | 93.8 % |
+| Spread over the first half of the recording | 89.9 % | 92.4 % | 94.4 % | 95.2 % | 96.5 % |
+| Drawn at random (tested on all other images) | 90.9 % | 93.2 % | 95.7 % | 96.6 % | 97.6 % |
+
+The first two rows are tested on the last 40 % of each recording. Use images of all 24 letters: with images of the four control gestures only, false commands became more frequent.
+
 ## Contents
 
 | Path | What it is |
 |---|---|
 | `recognizer/` | Training and tests of the recognizer. `ASL24_Final_Kaggle.ipynb` runs everything in order. The same scripts are also stored as separate files (table below). |
 | `models/` | Trained models. `image_network_X.keras` and `landmark_classifier_X.keras` were trained without person X (A to E). The other files belong to the earlier experiments. |
-| `results_recognizer/` | Recorded results of the recognizer: accuracy, macro F1, and top-3 accuracy per person, confusion matrices, threshold curves, replayed sequences, near-duplicates, altered images, and repeated runs. `scores/` and `predictions/` hold the output of the main run. |
+| `results_recognizer/` | Recorded results of the recognizer: accuracy, macro F1, and top-3 accuracy per person, confusion matrices, threshold curves, replayed sequences, near-duplicates, altered images, repeated runs, and the adaptation to a new person. `scores/` and `predictions/` hold the output of the main run. |
 | `figures/figures.py` | Draws the result figures of the paper from `results_recognizer/`. |
 | `timing/` | Timing of both branches on the prototype laptop, with the recorded times. |
 | `arduino/GestureRec/GestureRec.ino` | Arduino Mega program. Reads one letter over USB serial (9600 baud) and lights the matching LED: A on pin 2, B on pin 3, L on pin 4, V on pin 5. |
 | `rest_hub/` | Reference hub for the REST pathway with simulated devices, a client, and the test script with its results. |
-| `experiments/`, `notebook/`, `results/` | Earlier experiments with one image network and one dataset. The paper uses them for the comparison of a random split with a block split and for the comparison of three backbones. |
+| `experiments/`, `notebook/`, `results/` | Earlier experiments with one image network and one dataset. The paper uses them for the comparison of a random split with a block split. |
 
 Scripts in `recognizer/`:
 
@@ -59,6 +69,7 @@ Scripts in `recognizer/`:
 | `neardup.py` | Hash distance of each test image to the closest training image |
 | `extra.py` | Repeats with other random seeds, with only one of the two training datasets, with fewer people, or with another backbone |
 | `confidence.py` | How often errors on new people have a high probability |
+| `personal.py`, `personal_time.py` | Adapts the last layer of both branches to one new person, and measures how long that takes |
 | `removed.json` | Files of the main dataset that resemble images of `danrasband/asl-alphabet-test` and were left out (1,438 of them show one of the 24 letters) |
 
 ## Running it
@@ -70,7 +81,7 @@ Scripts in `recognizer/`:
 
 ## Known limitations
 
-- **Few people.** New people are represented by five signers recorded under similar conditions.
+- **Few people.** New people are represented by five signers recorded under similar conditions. The adaptation to a new person was tested within one recording session.
 - **Not yet live.** The combined recognizer was tested on recorded images and replayed image sequences. The live prototype used an earlier image classifier. Its webcam script is not included; the decision rule is given as pseudocode in the paper and implemented in `final2.py` (function `dispatches`).
 - **Simulated devices.** The REST hub controls simulated devices on one computer, and LEDs stand in for household devices.
 - **The external test set of the earlier notebook is not independent.** `notebook/` also tests on `danrasband/asl-alphabet-test`. Edited copies of some of its photographs were later found in the training dataset, so those scores are not evidence of performance on new images. The paper does not report them.
