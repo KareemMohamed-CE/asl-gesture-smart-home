@@ -23,7 +23,11 @@ The same training was repeated with other settings (`recognizer/extra.py`, every
 | Both datasets, random seed 1 | 90.5 ± 3.2 % | 98.7 ± 0.1 % |
 | Both datasets, random seed 2 | 90.5 ± 3.1 % | 98.6 ± 0.1 % |
 | The four other people only | 90.5 ± 3.1 % | 46.2 ± 1.3 % |
+| Main dataset and two people instead of four | 84.3 ± 3.9 % | 98.6 ± 0.2 % |
+| Main dataset and one person instead of four | 77.6 ± 7.0 % | 98.6 ± 0.1 % |
 | Main dataset only | 48.3 % | 98.6 % |
+| Both datasets, EfficientNetB0 instead of MobileNetV2 | 91.0 ± 3.1 % | 98.7 ± 0.1 % |
+| Both datasets, ResNet50 instead of MobileNetV2 | 92.5 ± 2.7 % | 99.1 ± 0.1 % |
 <!-- end of repeats -->
 
 ## Contents
@@ -53,7 +57,8 @@ Scripts in `recognizer/`:
 | `analysis.py` | Results per letter, thresholds, agreement of the two branches, fusion weights, and altered images |
 | `altered.py`, `altered_landmarks.py` | The six image alterations |
 | `neardup.py` | Hash distance of each test image to the closest training image |
-| `extra.py` | Repeats with other random seeds, with only one of the two training datasets, or with another backbone |
+| `extra.py` | Repeats with other random seeds, with only one of the two training datasets, with fewer people, or with another backbone |
+| `confidence.py` | How often errors on new people have a high probability |
 | `removed.json` | Files of the main dataset that resemble images of `danrasband/asl-alphabet-test` and were left out (1,438 of them show one of the 24 letters) |
 
 ## Running it
